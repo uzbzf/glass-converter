@@ -1,26 +1,590 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* iOS Calculator Graphite-Black Ambient Canvas */
+  --bg-canvas: #060607;
+  --bg-canvas-top: #0b0b0d;
+  --bloom-titanium: rgba(170, 175, 185, 0.13);
+  --bloom-amber: rgba(255, 159, 10, 0.09);
+  --bloom-graphite: rgba(120, 124, 134, 0.1);
+
+  --text-primary: #ffffff;
+  --text-secondary: rgba(235, 235, 245, 0.68);
+  --text-muted: #98989f;
+
+  --accent-color: #ff9f0a;
+  --accent-text: #ff9f0a;
+  --accent-soft: rgba(255, 159, 10, 0.18);
+  --accent-contrast: #ffffff;
+
+  /* Smoky Translucent Liquid Glass Cards */
+  --glass-surface: rgba(44, 44, 46, 0.42);
+  --glass-surface-gradient: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(44, 44, 46, 0.12) 52%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-specular-top: rgba(255, 255, 255, 0.24);
+  --glass-specular-corner: rgba(255, 255, 255, 0.05);
+  --glass-specular-bottom: rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+
+  /* Elevated Modal Sheet Glass */
+  --glass-sheet: rgba(28, 28, 30, 0.82);
+  --glass-sheet-gradient: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(44, 44, 46, 0.18) 60%
+  );
+  --glass-sheet-border: rgba(255, 255, 255, 0.15);
+  --glass-shadow-sheet:
+    0 28px 70px rgba(0, 0, 0, 0.68),
+    0 6px 20px rgba(0, 0, 0, 0.45);
+
+  /* Dark Graphite Glass Inactive Buttons & Amount Capsules */
+  --lens-bg: rgba(99, 99, 102, 0.28);
+  --lens-bg-hover: rgba(118, 118, 122, 0.38);
+  --lens-gradient: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(99, 99, 102, 0.06) 58%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  --lens-border: rgba(255, 255, 255, 0.12);
+  --lens-specular-top: rgba(255, 255, 255, 0.24);
+  --lens-specular-bottom: rgba(255, 255, 255, 0.05);
+  --lens-shadow:
+    0 10px 24px -6px rgba(0, 0, 0, 0.48),
+    0 2px 6px rgba(0, 0, 0, 0.28);
+
+  /* iPhone Calculator '=' Orange Glass Lens (Swap Button) */
+  --swap-lens-bg: rgba(255, 159, 10, 0.82);
+  --swap-lens-hover: rgba(255, 170, 36, 0.92);
+  --swap-lens-gradient: linear-gradient(
+    180deg,
+    rgba(255, 204, 112, 0.46) 0%,
+    rgba(255, 159, 10, 0.14) 54%,
+    rgba(224, 124, 0, 0.36) 100%
+  );
+  --swap-lens-border: rgba(255, 208, 128, 0.5);
+  --swap-lens-specular-top: rgba(255, 255, 255, 0.58);
+  --swap-lens-shadow:
+    0 12px 28px -6px rgba(255, 159, 10, 0.42),
+    0 4px 12px rgba(0, 0, 0, 0.45);
+
+  /* Translucent Orange Glass Active Capsule */
+  --amber-pill-bg: rgba(255, 159, 10, 0.38);
+  --amber-pill-hover: rgba(255, 159, 10, 0.48);
+  --amber-pill-gradient: linear-gradient(
+    180deg,
+    rgba(255, 188, 82, 0.42) 0%,
+    rgba(255, 159, 10, 0.24) 56%,
+    rgba(235, 134, 0, 0.36) 100%
+  );
+  --amber-pill-border: rgba(255, 186, 74, 0.46);
+  --amber-pill-specular-top: rgba(255, 255, 255, 0.44);
+  --amber-pill-inner-glow: rgba(255, 159, 10, 0.2);
+  --amber-pill-shadow: 0 10px 24px -6px rgba(255, 159, 10, 0.3);
+
+  --glass-code: rgba(12, 12, 14, 0.62);
+  --glass-divider: rgba(255, 255, 255, 0.08);
+
+  --ios-row-hover: rgba(255, 255, 255, 0.045);
+  --ios-row-active: rgba(255, 255, 255, 0.09);
+
+  --status-warn: #ffd60a;
+  --status-warn-bg: rgba(255, 214, 10, 0.1);
+
+  --backdrop-scrim: rgba(4, 4, 6, 0.62);
+  --scrollbar-thumb: rgba(152, 152, 159, 0.34);
+  --scrollbar-track: transparent;
+}
+
+:root[data-theme="light"],
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+
+  /* Clean Light-Gray iOS Canvas */
+  --bg-canvas: #efeff4;
+  --bg-canvas-top: #f6f6fa;
+  --bloom-titanium: rgba(255, 255, 255, 0.92);
+  --bloom-amber: rgba(255, 149, 0, 0.08);
+  --bloom-graphite: rgba(206, 206, 214, 0.38);
+
+  --text-primary: #1c1c1e;
+  --text-secondary: rgba(60, 60, 67, 0.72);
+  --text-muted: #8e8e93;
+
+  --accent-color: #ff9500;
+  --accent-text: #e07b00;
+  --accent-soft: rgba(255, 149, 0, 0.14);
+  --accent-contrast: #ffffff;
+
+  /* Frosted White Liquid Glass Cards */
+  --glass-surface: rgba(255, 255, 255, 0.62);
+  --glass-surface-gradient: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.42) 54%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  --glass-border: rgba(255, 255, 255, 0.82);
+  --glass-specular-top: rgba(255, 255, 255, 0.96);
+  --glass-specular-corner: rgba(255, 255, 255, 0.5);
+  --glass-specular-bottom: rgba(0, 0, 0, 0.05);
+  --glass-shadow:
+    0 18px 44px -12px rgba(28, 28, 30, 0.1),
+    0 4px 12px -4px rgba(28, 28, 30, 0.05);
+
+  --glass-sheet: rgba(248, 248, 252, 0.88);
+  --glass-sheet-gradient: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.62) 60%
+  );
+  --glass-sheet-border: rgba(255, 255, 255, 0.92);
+  --glass-shadow-sheet:
+    0 26px 60px -12px rgba(28, 28, 30, 0.18),
+    0 6px 18px -4px rgba(28, 28, 30, 0.08);
+
+  /* Light Frosted Graphite Glass Inactive Capsules */
+  --lens-bg: rgba(118, 118, 128, 0.13);
+  --lens-bg-hover: rgba(118, 118, 128, 0.2);
+  --lens-gradient: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.66) 0%,
+    rgba(255, 255, 255, 0.22) 60%,
+    rgba(255, 255, 255, 0.4) 100%
+  );
+  --lens-border: rgba(0, 0, 0, 0.06);
+  --lens-specular-top: rgba(255, 255, 255, 0.92);
+  --lens-specular-bottom: rgba(0, 0, 0, 0.04);
+  --lens-shadow:
+    0 6px 16px -6px rgba(28, 28, 30, 0.08),
+    0 1px 4px rgba(28, 28, 30, 0.04);
+
+  /* Light Mode Orange Glass Swap Lens */
+  --swap-lens-bg: rgba(255, 149, 0, 0.88);
+  --swap-lens-hover: rgba(255, 159, 16, 0.95);
+  --swap-lens-gradient: linear-gradient(
+    180deg,
+    rgba(255, 198, 102, 0.5) 0%,
+    rgba(255, 149, 0, 0.2) 55%,
+    rgba(230, 126, 0, 0.4) 100%
+  );
+  --swap-lens-border: rgba(255, 149, 0, 0.55);
+  --swap-lens-specular-top: rgba(255, 255, 255, 0.68);
+  --swap-lens-shadow:
+    0 10px 24px -6px rgba(255, 149, 0, 0.36),
+    0 3px 8px rgba(28, 28, 30, 0.08);
+
+  /* Translucent Orange Glass Active Capsule in Light Mode */
+  --amber-pill-bg: rgba(255, 149, 0, 0.86);
+  --amber-pill-hover: rgba(255, 149, 0, 0.94);
+  --amber-pill-gradient: linear-gradient(
+    180deg,
+    rgba(255, 190, 88, 0.55) 0%,
+    rgba(255, 149, 0, 0.35) 58%,
+    rgba(232, 128, 0, 0.5) 100%
+  );
+  --amber-pill-border: rgba(230, 126, 0, 0.48);
+  --amber-pill-specular-top: rgba(255, 255, 255, 0.65);
+  --amber-pill-inner-glow: rgba(255, 255, 255, 0.22);
+  --amber-pill-shadow: 0 8px 20px -6px rgba(255, 149, 0, 0.32);
+
+  --glass-code: rgba(28, 28, 30, 0.05);
+  --glass-divider: rgba(60, 60, 67, 0.11);
+
+  --ios-row-hover: rgba(0, 0, 0, 0.03);
+  --ios-row-active: rgba(0, 0, 0, 0.06);
+
+  --status-warn: #9a4400;
+  --status-warn-bg: rgba(255, 149, 0, 0.12);
+
+  --backdrop-scrim: rgba(28, 28, 30, 0.28);
+  --scrollbar-thumb: rgba(60, 60, 67, 0.28);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--text-primary);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  accent-color: var(--accent-color);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  background-image: linear-gradient(
+    180deg,
+    var(--bg-canvas-top) 0%,
+    var(--bg-canvas) 65%
+  );
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+/* Safe-area padding for standalone iOS & Android PWA */
+.pwa-safe-shell {
+  padding-top: max(1rem, calc(env(safe-area-inset-top, 0px) + 0.75rem));
+  padding-bottom: max(1.75rem, calc(env(safe-area-inset-bottom, 0px) + 1rem));
+  padding-left: max(1rem, calc(env(safe-area-inset-left, 0px) + 1rem));
+  padding-right: max(1rem, calc(env(safe-area-inset-right, 0px) + 1rem));
+}
+
+/* Graphite & Warm Amber Ambient Depth Backdrop (blur 135px+ slow breathing blooms) */
+.ambient-backdrop {
+  background:
+    radial-gradient(65% 50% at 18% 14%, var(--bloom-titanium), transparent 72%),
+    radial-gradient(58% 52% at 82% 38%, var(--bloom-amber), transparent 74%),
+    radial-gradient(65% 55% at 34% 84%, var(--bloom-graphite), transparent 75%);
+}
+
+.ambient-bloom {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(135px);
+  will-change: transform, opacity;
+}
+
+.ambient-bloom-titanium {
+  top: -8%;
+  left: -10%;
+  width: min(38rem, 92vw);
+  height: min(38rem, 92vw);
+  background: radial-gradient(circle, var(--bloom-titanium) 0%, transparent 70%);
+  animation: titaniumBreath 26s ease-in-out infinite alternate;
+}
+
+.ambient-bloom-amber {
+  top: 22%;
+  right: -12%;
+  width: min(40rem, 95vw);
+  height: min(40rem, 95vw);
+  background: radial-gradient(circle, var(--bloom-amber) 0%, transparent 70%);
+  animation: amberBreath 32s ease-in-out infinite alternate;
+}
+
+.ambient-bloom-graphite {
+  bottom: -10%;
+  left: 12%;
+  width: min(36rem, 88vw);
+  height: min(36rem, 88vw);
+  background: radial-gradient(circle, var(--bloom-graphite) 0%, transparent 72%);
+  animation: graphiteBreath 36s ease-in-out infinite alternate;
+}
+
+@keyframes titaniumBreath {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(0.98);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(8%, 7%, 0) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes amberBreath {
+  0% {
+    transform: translate3d(4%, -4%, 0) scale(1.05);
+    opacity: 0.86;
+  }
+  100% {
+    transform: translate3d(-9%, 8%, 0) scale(0.94);
+    opacity: 1;
+  }
+}
+
+@keyframes graphiteBreath {
+  0% {
+    transform: translate3d(-4%, 4%, 0) scale(0.95);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(7%, -7%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-bloom-titanium,
+  .ambient-bloom-amber,
+  .ambient-bloom-graphite {
+    animation: none;
+  }
+}
+
+/* Smoky Liquid Glass Cards with multi-layered optical specular highlight */
+.glass-panel {
+  background-color: var(--glass-surface);
+  background-image: var(--glass-surface-gradient);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-specular-top),
+    inset 1px 1px 14px 0 var(--glass-specular-corner),
+    inset 0 -1px 0 0 var(--glass-specular-bottom),
+    var(--glass-shadow);
+}
+
+/* Elevated Liquid Glass Sheet for modal dialogs */
+.glass-floating {
+  background-color: var(--glass-sheet);
+  background-image: var(--glass-sheet-gradient);
+  backdrop-filter: blur(34px) saturate(185%);
+  -webkit-backdrop-filter: blur(34px) saturate(185%);
+  border: 1px solid var(--glass-sheet-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-specular-top),
+    inset 1px 1px 16px 0 var(--glass-specular-corner),
+    inset 0 -1px 0 0 var(--glass-specular-bottom),
+    var(--glass-shadow-sheet);
+}
+
+.glass-code-block {
+  background-color: var(--glass-code);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 0 var(--glass-specular-bottom);
+}
+
+/* Dark Graphite Glass Inactive Capsules & Icon Lenses */
+.glass-control,
+.ios-pill {
+  background-color: var(--lens-bg);
+  background-image: var(--lens-gradient);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--lens-border);
+  color: var(--text-primary);
+  box-shadow:
+    inset 0 1px 0 0 var(--lens-specular-top),
+    inset 1px 1px 10px 0 var(--glass-specular-corner),
+    inset 0 -1px 0 0 var(--lens-specular-bottom),
+    var(--lens-shadow);
+  transition:
+    transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.glass-control:hover:not(:disabled),
+.ios-pill:hover:not(:disabled) {
+  background-color: var(--lens-bg-hover);
+}
+
+.glass-control:active:not(:disabled),
+.ios-pill:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* Center Floating Orange Glass Swap Lens (iPhone Calculator '=' key style) */
+.glass-swap-lens {
+  background-color: var(--swap-lens-bg);
+  background-image: var(--swap-lens-gradient);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid var(--swap-lens-border);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 0 var(--swap-lens-specular-top),
+    inset 1px 1px 10px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.14),
+    var(--swap-lens-shadow);
+  transition:
+    transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.glass-swap-lens:hover:not(:disabled) {
+  background-color: var(--swap-lens-hover);
+}
+
+.glass-swap-lens:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* Translucent Apple Orange Glass Active Capsule & Accent Button */
+.ios-pill-active,
+.glass-control-accent {
+  background-color: var(--amber-pill-bg);
+  background-image: var(--amber-pill-gradient);
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border: 1px solid var(--amber-pill-border);
+  color: var(--accent-contrast);
+  box-shadow:
+    inset 0 1px 0 0 var(--amber-pill-specular-top),
+    inset 0 0 14px 0 var(--amber-pill-inner-glow),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.12),
+    var(--amber-pill-shadow);
+  transition:
+    transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.ios-pill-active:hover:not(:disabled),
+.glass-control-accent:hover:not(:disabled) {
+  background-color: var(--amber-pill-hover);
+}
+
+.ios-pill-active:active:not(:disabled),
+.glass-control-accent:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* Native iOS Grouped Inset List rows & 0.5px Retina hairline separators */
+.ios-list-row {
+  transition: background-color 140ms ease;
+}
+
+.ios-list-row:hover {
+  background-color: var(--ios-row-hover);
+}
+
+.ios-list-row:active {
+  background-color: var(--ios-row-active);
+}
+
+.ios-hairline-bottom {
+  box-shadow: inset 0 -0.5px 0 0 var(--glass-divider);
+}
+
+.ios-hairline-top {
+  box-shadow: inset 0 0.5px 0 0 var(--glass-divider);
+}
+
+/* Semantic text & status tokens */
+.text-glass-primary {
+  color: var(--text-primary);
+}
+
+.text-glass-secondary {
+  color: var(--text-secondary);
+}
+
+.text-glass-muted {
+  color: var(--text-muted);
+}
+
+.text-glass-accent {
+  color: var(--accent-text);
+}
+
+.border-glass-divider {
+  border-color: var(--glass-divider);
+}
+
+.badge-status-warn {
+  background-color: var(--status-warn-bg);
+  color: var(--status-warn);
+}
+
+/* Smooth edge fade mask if horizontal overflow scroll is used */
+.ios-scroll-fade {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 12px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 12px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Native top-layer modal dialog styling & scroll containment */
+dialog.glass-dialog {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--text-primary);
+  max-width: min(32rem, calc(100vw - 1.25rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+}
+
+dialog.glass-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.glass-dialog[open] {
+  animation: dialogReveal 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+dialog.glass-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: var(--backdrop-scrim);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  animation: backdropFade 180ms ease;
+}
+
+@keyframes dialogReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
 }
